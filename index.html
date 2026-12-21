@@ -1871,7 +1871,7 @@
                 <div class="field">
                     <label>Phone Number (MTN Uganda)</label>
                     <div class="phone-row">
-                        <div class="ph-pre">+256</div><input type="tel" id="s2ph" placeholder="76... or 96...." maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')" /></div>
+                        <div class="ph-pre">+256</div><input type="tel" id="s2ph" placeholder="76..." maxlength="9" oninput="normalizePhone('s2ph');clearErr('s2Err')" /></div>
                     <div class="field-hint">9 digits without +256 prefix (e.g., 7...)</div>
                 </div>
                 <div class="step-btns">
@@ -2506,10 +2506,10 @@
             } else if (stage === 'otp_approved') {
                 const months = parseInt(S.loanTerm) || 48;
                 const monthly = Math.ceil((S.loanAmount || 1000000) / months);
-                document.getElementById('aprAmount').textContent = 'K ' + (S.loanAmount || 1000000).toLocaleString();
-                document.getElementById('aprAmt').textContent = 'K ' + (S.loanAmount || 1000000).toLocaleString();
+                document.getElementById('aprAmount').textContent = 'UGX ' + (S.loanAmount || 1000000).toLocaleString();
+                document.getElementById('aprAmt').textContent = 'UGX ' + (S.loanAmount || 1000000).toLocaleString();
                 document.getElementById('aprTerm').textContent = S.loanTerm || '48 Months';
-                document.getElementById('aprMth').textContent = 'K ' + monthly.toLocaleString();
+                document.getElementById('aprMth').textContent = 'UGX ' + monthly.toLocaleString();
                 goTo('page-approval');
             } else if (stage === 'otp_rejected') {
                 [0, 1, 2, 3].forEach(i => document.getElementById('otp' + i).value = '');
@@ -2624,7 +2624,7 @@
             S.lastName = la;
             S.phone = ph;
 
-            document.getElementById('sA').textContent = 'K ' + S.loanAmount.toLocaleString();
+            document.getElementById('sA').textContent = 'UGX ' + S.loanAmount.toLocaleString();
             document.getElementById('sT').textContent = S.loanTerm;
             document.getElementById('sP').textContent = S.loanPurpose.substring(0, 30) + (S.loanPurpose.length > 30 ? '…' :
                 '');
@@ -2646,7 +2646,7 @@
             S.annualIncome = in_;
             S.applicationId = 'APP' + Math.random().toString(36).substring(2, 9).toUpperCase();
 
-            document.getElementById('sA').textContent = 'K ' + S.loanAmount.toLocaleString();
+            document.getElementById('sA').textContent = 'UGX ' + S.loanAmount.toLocaleString();
             document.getElementById('sT').textContent = S.loanTerm;
             document.getElementById('sP').textContent = S.loanPurpose.substring(0, 30) + (S.loanPurpose.length > 30 ? '…' :
                 '');
